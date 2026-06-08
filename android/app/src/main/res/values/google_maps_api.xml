@@ -1,0 +1,28 @@
+<resources>
+    <!--
+    ═══════════════════════════════════════════════════════════════════
+    ⚠️  CLEF API GOOGLE MAPS — À CONFIGURER AVANT DE COMPILER
+    ═══════════════════════════════════════════════════════════════════
+
+    Étapes pour obtenir votre clé :
+    1. Aller sur : https://console.cloud.google.com/
+    2. Créer un projet (ou en sélectionner un existant)
+    3. Menu ≡ > APIs et Services > Bibliothèque
+    4. Rechercher "Maps SDK for Android" → ACTIVER
+    5. Menu ≡ > APIs et Services > Identifiants
+    6. "+ Créer des identifiants" → Clé API
+    7. Restreindre la clé :
+       - Application : Applications Android
+       - Package : com.lab12.gps
+       - Empreinte SHA-1 : obtenir avec :
+         keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey
+         (mot de passe : android)
+    8. Copier la clé ci-dessous
+
+    Exemple : AIzaSyD3Y7v2_EXEMPLE_CLE_NE_PAS_UTILISER
+    ═══════════════════════════════════════════════════════════════════
+    -->
+    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">
+        VOTRE_CLE_API_ICI
+    </string>
+</resources>

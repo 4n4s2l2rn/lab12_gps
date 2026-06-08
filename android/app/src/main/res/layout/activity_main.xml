@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark">
+
+    <!-- AppBar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/card_bg"
+            app:title="@string/app_name"
+            app:titleTextColor="@color/text_primary"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gap="12dp">
+
+            <!-- Card : Device Info -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/card_bg"
+                app:cardCornerRadius="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/tvDeviceId"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12sp"
+                        android:text="ID : ..."/>
+                    <TextView
+                        android:id="@+id/tvStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"
+                        android:text="GPS arrêté"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Card GPS : coordonnées -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardGps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/card_bg"
+                app:cardCornerRadius="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📍 Position GPS"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp"/>
+
+                    <!-- Grid de valeurs -->
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="2"
+                        android:rowCount="3">
+
+                        <!-- Latitude -->
+                        <LinearLayout android:orientation="vertical" android:layout_margin="4dp">
+                            <TextView android:text="Latitude" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tvLatitude" android:text="—" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <!-- Longitude -->
+                        <LinearLayout android:orientation="vertical" android:layout_margin="4dp">
+                            <TextView android:text="Longitude" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tvLongitude" android:text="—" android:textColor="@color/text_primary" android:textSize="18sp" android:textStyle="bold"/>
+                        </LinearLayout>
+
+                        <!-- Altitude -->
+                        <LinearLayout android:orientation="vertical" android:layout_margin="4dp">
+                            <TextView android:text="Altitude" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tvAltitude" android:text="—" android:textColor="@color/text_primary" android:textSize="16sp"/>
+                        </LinearLayout>
+
+                        <!-- Précision -->
+                        <LinearLayout android:orientation="vertical" android:layout_margin="4dp">
+                            <TextView android:text="Précision" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tvAccuracy" android:text="—" android:textColor="@color/text_primary" android:textSize="16sp"/>
+                        </LinearLayout>
+
+                        <!-- Vitesse -->
+                        <LinearLayout android:orientation="vertical" android:layout_margin="4dp">
+                            <TextView android:text="Vitesse" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tvSpeed" android:text="—" android:textColor="@color/text_primary" android:textSize="16sp"/>
+                        </LinearLayout>
+
+                        <!-- Timestamp -->
+                        <LinearLayout android:orientation="vertical" android:layout_margin="4dp">
+                            <TextView android:text="Heure" android:textColor="@color/text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tvTimestamp" android:text="—" android:textColor="@color/text_primary" android:textSize="16sp"/>
+                        </LinearLayout>
+
+                    </GridLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Card Serveur : état envoi -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardServer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/card_bg"
+                app:cardCornerRadius="8dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🌐 Envois serveur"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp"/>
+                    <TextView
+                        android:id="@+id/tvSentCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Envois : 0"
+                        android:textColor="@color/accent"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Switch : auto-send -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Envoi automatique"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"/>
+                <Switch
+                    android:id="@+id/switchAutoSend"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"/>
+            </LinearLayout>
+
+            <!-- Boutons principaux -->
+            <Button
+                android:id="@+id/btnStartStop"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="▶ Démarrer GPS"
+                android:textSize="16sp"
+                android:backgroundTint="@color/start_color"/>
+
+            <Button
+                android:id="@+id/btnOpenMaps"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="🗺 Voir sur Google Maps"
+                android:backgroundTint="@color/primary"/>
+
+            <Button
+                android:id="@+id/btnClearDb"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="🗑 Effacer mes positions"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:textColor="@color/error_color"/>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

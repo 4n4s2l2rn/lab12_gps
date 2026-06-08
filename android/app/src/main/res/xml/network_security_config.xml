@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    network_security_config.xml
+    ═══════════════════════════
+    Android bloque le trafic HTTP en clair depuis API 28 (Android 9).
+    Ce fichier autorise les connexions HTTP vers les IP locales du lab.
+
+    ⚠️ Modifier le domaine selon votre réseau Wi-Fi local.
+    Ne jamais utiliser <domain-config cleartextTrafficPermitted="true"> en production.
+-->
+<network-security-config>
+
+    <!-- Autoriser HTTP vers votre serveur XAMPP local -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Plage réseau local typique -->
+        <domain includeSubdomains="false">192.168.1.100</domain>
+        <domain includeSubdomains="false">192.168.0.100</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>       <!-- Émulateur → localhost -->
+        <domain includeSubdomains="false">localhost</domain>
+        <!-- Ajouter votre IP si différente : -->
+        <!-- <domain includeSubdomains="false">192.168.X.X</domain> -->
+    </domain-config>
+
+    <!-- Toutes les autres connexions utilisent HTTPS -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+
+</network-security-config>

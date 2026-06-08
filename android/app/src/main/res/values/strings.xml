@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lab12 — GPS Tracker</string>
+    <string name="title_activity_maps">Carte des positions</string>
+
+    <!-- GPS -->
+    <string name="label_latitude">Latitude</string>
+    <string name="label_longitude">Longitude</string>
+    <string name="label_altitude">Altitude</string>
+    <string name="label_accuracy">Précision</string>
+    <string name="label_speed">Vitesse</string>
+
+    <!-- Boutons -->
+    <string name="btn_start">▶ Démarrer GPS</string>
+    <string name="btn_stop">⏹ Arrêter</string>
+    <string name="btn_open_maps">🗺 Voir sur Google Maps</string>
+    <string name="btn_clear">🗑 Effacer mes positions</string>
+    <string name="btn_refresh">↻ Refresh</string>
+
+    <!-- Messages -->
+    <string name="gps_permission_denied">Permission GPS refusée</string>
+    <string name="gps_disabled">GPS désactivé — activez-le dans Paramètres</string>
+    <string name="no_network">Pas de connexion réseau</string>
+    <string name="sent_ok">Position envoyée au serveur ✓</string>
+    <string name="no_positions">Aucune position à afficher</string>
+</resources>

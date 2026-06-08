@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème principal -->
+    <color name="primary">#1565C0</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="accent">#00E676</color>
+
+    <!-- Fonds -->
+    <color name="background_dark">#1A1A2E</color>
+    <color name="card_bg">#16213E</color>
+    <color name="surface">#0F3460</color>
+
+    <!-- Texte -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#90A4AE</color>
+
+    <!-- GPS / Actions -->
+    <color name="start_color">#2E7D32</color>   <!-- vert démarrer -->
+    <color name="stop_color">#C62828</color>    <!-- rouge arrêter -->
+    <color name="error_color">#EF5350</color>
+    <color name="success_bg">#1B5E20</color>
+    <color name="error_bg">#B71C1C</color>
+
+    <!-- Marqueurs carte -->
+    <color name="marker_start">#4CAF50</color>   <!-- vert = départ -->
+    <color name="marker_end">#F44336</color>     <!-- rouge = actuel -->
+    <color name="compass_north">#F44336</color>  <!-- Pour compatibilité Lab21 -->
+
+    <!-- Boussole (compatibilité) -->
+    <color name="compass_gold">#E8C97B</color>
+
+    <!-- Navigation -->
+    <color name="nav_item_selected">#00E676</color>
+    <color name="nav_item_unselected">#90A4AE</color>
+</resources>
